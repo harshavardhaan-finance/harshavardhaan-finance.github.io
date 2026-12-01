@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
   <script>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -41,6 +41,7 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="#projects">Projects</a>
       <a href="#builds">Builds</a>
+      <a href="#challenges">Challenges</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -156,6 +157,16 @@
         <p class="muted section-sub">Experiments I've built to learn, using Python, AI tools and low-code/no-code "vibe coding". They're not polished and I'm not proficient yet. This is just how I like to pick up something new.</p>
       </div>
       <div class="builds-grid" id="buildsGrid"></div>
+    </section>
+
+    <!-- CHALLENGES -->
+    <section class="section" id="challenges" data-page="challenges">
+      <div class="section-head reveal">
+        <span class="eyebrow mono">Practice Series</span>
+        <h2>Challenges</h2>
+        <p class="muted section-sub">Multi-day modelling challenges I set myself to practise costing, pricing and financial modelling on a fresh case every day. Each challenge opens to its days, and each day has the case, my Excel model and what I learned.</p>
+      </div>
+      <div class="builds-grid" id="challengesGrid"></div>
     </section>
 
     <!-- CAPABILITIES -->
@@ -342,6 +353,7 @@
 
   <script src="projects.js?v=18"></script>
   <script src="builds.js?v=11"></script>
-  <script src="script.js?v=15" defer></script>
+  <script src="challenges.js?v=1"></script>
+  <script src="script.js?v=16" defer></script>
 </body>
 </html>
