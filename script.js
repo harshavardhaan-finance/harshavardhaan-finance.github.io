@@ -182,7 +182,7 @@
   });
 
   // ---------- Pages ----------
-  const PAGES = [['projects', 'Projects', 'projects'], ['builds', 'Builds', 'builds'], ['capabilities', 'Capabilities', 'capabilities'], ['about', 'About', 'vision'], ['contact', 'Contact', 'contact']];
+  const PAGES = [['projects', 'Projects', 'projects'], ['builds', 'Builds', 'builds'], ['challenges', 'Challenges', 'challenges'], ['capabilities', 'Capabilities', 'capabilities'], ['about', 'About', 'vision'], ['contact', 'Contact', 'contact']];
   PAGES.forEach(([id], i) => {
     const next = PAGES[i + 1]; if (!next) return;
     document.getElementById(PAGES[i][2]).insertAdjacentHTML('beforeend', `<a class="next-up reveal" href="#${next[0]}"><span class="mono">Next page</span><strong>${next[1]}</strong><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`);
@@ -213,6 +213,31 @@
       </a>
     </article>`).join('');
 
+  // ---------- Challenges ----------
+  const challenges = window.CHALLENGES || [];
+  const CH = 'assets/challenges/';
+  const doneDays = c => c.days.filter(d => !d.soon);
+  document.getElementById('challengesGrid').innerHTML = challenges.map((c, i) => `
+    <article class="build card reveal">
+      <a class="build-main" href="#/challenge/${c.id}" aria-label="Open challenge: ${esc(c.title)}">
+        <div class="build-cover">
+          <img src="${CH}covers/${c.cover}" alt="${esc(c.title)}" loading="lazy" decoding="async" />
+          <span class="cover-tag mono live"><i></i>${doneDays(c).length} of ${c.days.length} days done</span>
+          <span class="proj-peek" aria-hidden="true">Open challenge ${arrow}</span>
+        </div>
+        <div class="build-body">
+          <span class="proj-kicker">Challenge ${pad(i + 1)} · ${esc(c.kicker)}</span>
+          <h3>${esc(c.title)}</h3>
+          <p>${esc(c.summary)}</p>
+          <div class="build-tools">${c.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        </div>
+        <div class="build-actions">
+          <span class="build-more">Open challenge ${arrow}</span>
+          <span class="build-host mono">Started ${esc(c.started)}</span>
+        </div>
+      </a>
+    </article>`).join('');
+
   // ---------- Home: featured + explore tiles ----------
   const HOME_FEATURED = [['rattanindia-power-cost-sheet', 'v1'], ['ponni-sugars-cost-sheet', null]];
   document.getElementById('homeFeatured').innerHTML = `<div class="hf-pair">${HOME_FEATURED.map(([id, ver]) => {
@@ -233,6 +258,7 @@
   const TILES = [
     ['projects', 'Projects', `${projects.length} case studies with models, reports and live versions`, 'P'],
     ['builds', 'Builds', `${builds.length} experiments with Python, AI tools and low-code`, 'B'],
+    ['challenges', 'Challenges', 'Daily modelling challenges on small Indian businesses', '7'],
     ['capabilities', 'Capabilities', 'Costing, finance and technical skills', 'C'],
     ['about', 'About', 'Background, what I am learning, and my goal and vision', 'A'],
     ['contact', 'Contact', 'Email, LinkedIn and GitHub', '@'],
@@ -302,6 +328,94 @@
       </nav>
       ${keyHint}`;
     document.title = `${b.title} | Harshavardhaan`;
+  };
+
+  const renderChallenge = ci => {
+    const c = challenges[ci];
+    const done = doneDays(c);
+    galleryImages = [];
+    caseView.innerHTML = `
+      <div class="case-top"><button class="back" type="button" data-back="challenges"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to all challenges</button><span class="case-count mono">${done.length} / ${c.days.length} days</span></div>
+      <div class="case-head" id="cs-overview">
+        <div>
+          <span class="eyebrow mono">Challenge ${pad(ci + 1)} · ${esc(c.kicker)}</span>
+          <h1 class="case-title">${esc(c.title)}</h1>
+          <div class="case-tags">${c.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        </div>
+        <div class="case-highlight card"><strong>${done.length} / ${c.days.length}</strong><span>days completed</span></div>
+      </div>
+      ${subnav([['cs-overview', 'Overview'], ['cs-days', 'Days'], ['cs-rules', 'Rules']])}
+      <p class="case-overview">${esc(c.overview)}</p>
+      <div class="sub-head" id="cs-days"><h2>The days</h2><span>Started ${esc(c.started)}</span></div>
+      <div class="day-grid">${c.days.map(d => d.soon ? `
+        <div class="day-card card soon" aria-disabled="true">
+          <span class="day-num mono">Day ${pad(d.day)}</span>
+          <strong>Coming soon</strong>
+          <p>A new small business case, a little harder than the day before.</p>
+        </div>` : `
+        <a class="day-card card" href="#/challenge/${c.id}/${d.id}">
+          <span class="day-num mono">Day ${pad(d.day)} · ${esc(d.kicker)}</span>
+          <strong>${esc(d.title)}</strong>
+          <small class="mono">${esc(d.place)}</small>
+          <p>${esc(d.summary)}</p>
+          <span class="un-go">Open day ${d.day} ${arrow}</span>
+        </a>`).join('')}</div>
+      <div class="case-block card" id="cs-rules"><h3>Challenge rules</h3><ul>${c.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
+      <div class="disclosure"><strong>AI &amp; Work Disclosure</strong><br>${esc(c.note)}</div>
+      <p class="key-hint mono">Tip: press <kbd>Esc</kbd> to go back</p>`;
+    document.title = `${c.title} | Harshavardhaan`;
+  };
+
+  const renderDay = (ci, di) => {
+    const c = challenges[ci];
+    const d = c.days[di];
+    const done = doneDays(c);
+    const pos = done.indexOf(d);
+    const prev = done[pos - 1], next = done[pos + 1];
+    galleryImages = d.images.map(([f, cap]) => ({ src: CH + 'images/' + f, alt: cap }));
+    caseView.innerHTML = `
+      <div class="case-top"><button class="back" type="button" data-back="/challenge/${c.id}"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to the challenge</button><span class="case-count mono">Day ${pad(d.day)} / ${pad(c.days.length)}</span></div>
+      <div class="case-head" id="cs-overview">
+        <div>
+          <span class="eyebrow mono">${esc(c.title)} · Day ${d.day}</span>
+          <h1 class="case-title">${esc(d.title)}</h1>
+          <div class="case-tags">${d.skills.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        </div>
+        <div class="case-highlight card"><strong>${esc(d.stats[3][0])}</strong><span>${esc(d.stats[3][1])}</span></div>
+      </div>
+      ${subnav([['cs-overview', 'The case'], ['cs-approach', 'Questions & results'], ['cs-learned', 'What I learned'], ['cs-outputs', 'Outputs'], ['cs-files', 'Excel files']])}
+      <p class="case-overview">${esc(d.story)}</p>
+      <div class="decision card"><span class="eyebrow mono">The decision · ${esc(d.place)}</span><p>${esc(d.decision)}</p></div>
+      <div class="build-stats">${d.stats.map(([v, l]) => `<div class="card"><strong class="mono">${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>
+      <div class="case-columns" id="cs-approach">
+        <div class="case-block card"><h3>Questions I answered</h3><ul>${d.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>
+        <div class="case-block card outcomes"><h3>Key results</h3><ul>${d.outcomes.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
+      </div>
+      <div class="case-block card learned" id="cs-learned"><h3>What I learned</h3><ul>${d.learned.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+      <div class="sub-head" id="cs-outputs"><h2>Outputs</h2><span>Click any image to enlarge</span></div>
+      <div class="gallery">
+        ${galleryImages.map((g, i) => `
+          <figure class="card" data-img="${i}">
+            <img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" decoding="async" />
+            <figcaption>${esc(g.alt)}<span>Enlarge ↗</span></figcaption>
+          </figure>`).join('')}
+      </div>
+      <section class="access card" id="cs-files" aria-label="Excel files">
+        <div>
+          <span class="eyebrow mono">Excel files</span>
+          <h2>Download the workbooks</h2>
+          <ul class="file-list">${d.files.map(([f, t, desc]) => `<li><strong>${esc(t)}</strong><span>${esc(desc)}</span><code class="mono">${esc(f)}</code></li>`).join('')}</ul>
+          ${d.correction ? `<p class="file-note">${esc(d.correction)}</p>` : ''}
+        </div>
+        <div class="access-actions">${d.files.map(([f, t], i) => `<a class="btn ${i ? 'btn-ghost' : 'btn-primary'} btn-sm" href="${CH}files/${f}" download>${esc(t)} ↓</a>`).join('')}</div>
+      </section>
+      <div class="disclosure"><strong>AI &amp; Work Disclosure</strong><br>${esc(c.note)}</div>
+      <nav class="case-nav" aria-label="More days">
+        ${prev ? `<button class="card" type="button" data-goc="${c.id}/${prev.id}"><small>← Day ${prev.day}</small><strong>${esc(prev.title)}</strong></button>` : `<button class="card" type="button" data-goc="${c.id}"><small>← Challenge</small><strong>${esc(c.title)}</strong></button>`}
+        ${next ? `<button class="card next" type="button" data-goc="${c.id}/${next.id}"><small>Day ${next.day} →</small><strong>${esc(next.title)}</strong></button>` : `<button class="card next" type="button" data-goc="${c.id}"><small>Next →</small><strong>${d.day < c.days.length ? `Day ${d.day + 1} coming soon` : 'Back to the challenge'}</strong></button>`}
+      </nav>
+      ${keyHint}`;
+    document.title = `Day ${d.day}: ${d.title} | Harshavardhaan`;
   };
 
   // ---------- Case study helpers ----------
@@ -401,6 +515,8 @@
     if (go) { location.hash = '#/project/' + go.dataset.go; return; }
     const gob = e.target.closest('[data-gob]');
     if (gob) { location.hash = '#/build/' + gob.dataset.gob; return; }
+    const goc = e.target.closest('[data-goc]');
+    if (goc) { location.hash = '#/challenge/' + goc.dataset.goc; return; }
     const back = e.target.closest('[data-back]');
     if (back) { location.hash = '#' + (back.dataset.back || 'projects'); }
   });
@@ -419,10 +535,16 @@
   const route = () => {
     const m = location.hash.match(/^#\/project\/([\w-]+)(?:\/(v\d+))?/);
     const mb = location.hash.match(/^#\/build\/([\w-]+)/);
+    const mc = location.hash.match(/^#\/challenge\/([\w-]+)(?:\/([\w-]+))?/);
     const idx = m ? projects.findIndex(p => p.id === m[1]) : -1;
     const bidx = mb ? builds.findIndex(b => b.id === mb[1]) : -1;
-    if (idx >= 0 || bidx >= 0) {
-      if (idx >= 0) renderCase(idx, m[2]); else renderBuild(bidx);
+    const cidx = mc ? challenges.findIndex(c => c.id === mc[1]) : -1;
+    const didx = cidx >= 0 && mc[2] ? challenges[cidx].days.findIndex(d => !d.soon && d.id === mc[2]) : -1;
+    if (idx >= 0 || bidx >= 0 || cidx >= 0) {
+      if (idx >= 0) renderCase(idx, m[2]);
+      else if (bidx >= 0) renderBuild(bidx);
+      else if (didx >= 0) renderDay(cidx, didx);
+      else renderChallenge(cidx);
       home.hidden = true;
       caseView.hidden = false;
       scrollTo({ top: 0, behavior: 'instant' });
@@ -498,7 +620,10 @@
     }
     if (!resume.hidden && e.key === 'Escape') return closeResume();
     if (caseView.hidden) return;
-    if (e.key === 'Escape') location.hash = location.hash.startsWith('#/build/') ? '#builds' : '#projects';
+    if (e.key === 'Escape') {
+      const mc = location.hash.match(/^#\/challenge\/([\w-]+)\/[\w-]+/);
+      location.hash = mc ? '#/challenge/' + mc[1] : location.hash.startsWith('#/challenge/') ? '#challenges' : location.hash.startsWith('#/build/') ? '#builds' : '#projects';
+    }
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.altKey && !e.metaKey && !e.ctrlKey) {
       const btn = caseView.querySelector(e.key === 'ArrowRight' ? '.case-nav .next' : '.case-nav button:not(.next)');
       if (btn) btn.click();

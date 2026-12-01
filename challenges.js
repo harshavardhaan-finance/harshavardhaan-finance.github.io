@@ -1,0 +1,77 @@
+// Challenges (multi-day practice series). Edit here; the Challenges cards, challenge pages and day pages are rendered from this list.
+// Files live in assets/challenges/: covers/ (card image, named by challenge id), images/ (day screenshots), files/ (Excel workbooks).
+// A day with `soon: true` shows as a locked "coming soon" card.
+window.CHALLENGES = [
+  {
+    id: '7-day-small-business',
+    title: '7-Day Unusual Small Business Modelling Challenge',
+    kicker: 'Costing · Pricing · Financial modelling',
+    started: 'Dec 2026',
+    cover: '7-day-small-business.jpg',
+    tools: ['Excel', 'Unit economics', 'Break-even', 'Pricing', 'Capex & payback'],
+    summary: 'Seven days, seven small Indian businesses that a person or family could start by buying or renting land, space or an asset. One Excel case a day, built from a blank layout and reviewed.',
+    overview: 'Each day is a small, asset-based Indian business with little staff or full automation: the kind of idea where someone rents a corner, buys a machine or leases a plot and sets it up to earn money. Every case mixes costing, pricing and financial modelling, and each day covers a different skill, starting simple and building up to loans, buy-vs-rent decisions, NPV and IRR, and scenarios. I solve each case in Excel from a blank Workings sheet, then it is reviewed and scored, and I fix what was wrong.',
+    rules: [
+      'One small Indian business a day that an individual or a family could start',
+      'Built around buying or renting land, space or an asset, with little staff or full automation',
+      'A different industry and type of model every day',
+      'Every case mixes costing, pricing and financial modelling',
+      'Difficulty builds up: Day 1 is the simplest, later days add loans, NPV/IRR and scenarios',
+      'Case file has four sheets: Case, Inputs, Workings and Output; I fill Workings and Output with formulas linked to Inputs',
+    ],
+    note: 'The business cases, assumptions and reviews were generated with Claude (AI) to give me a fresh, realistic case each day. The Excel models, formulas, analysis and recommendations are my own work; corrections after review are noted on each day page.',
+    days: [
+      {
+        day: 1,
+        id: 'day1',
+        title: 'Nitrogen Tyre-Inflation Kiosk',
+        place: 'NH44 near Dharmapuri, Tamil Nadu',
+        kicker: 'Unit economics · Break-even · Pricing',
+        skills: ['Capex', 'Variable & fixed cost', 'Contribution', 'Break-even', 'Payback', 'Price–volume'],
+        summary: 'A puncture-shop owner rents a 10×10 ft corner of a highway dhaba to run a UPI-paid nitrogen tyre kiosk. Is it worth it, and should he charge ₹50, ₹60 or ₹80 a car?',
+        story: 'Ramesh runs a small tyre puncture shop in Dharmapuri. More car owners now ask for nitrogen before long highway drives, and the nearest nitrogen point is 40 km away at a branded petrol pump. A busy dhaba on NH44 offered him a 10 ft × 10 ft corner of its parking area for a fixed rent. He would install a nitrogen generator with a built-in compressor, put up a canopy, hire one attendant and take payments by UPI, all from his own savings with no loan.',
+        decision: 'Should Ramesh set up the kiosk, and should he charge ₹50, ₹60 or ₹80 per car?',
+        stats: [['₹3.4 L', 'capex from own savings'], ['₹55.25', 'contribution per car at ₹60'], ['14 / day', 'break-even cars at ₹60'], ['11.9 mo', 'payback at the best price, ₹50']],
+        questions: [
+          'Total investment needed on Day 1',
+          'Variable cost per car (power, filter wear, valve caps)',
+          'Total fixed cost per month',
+          'Contribution per car and break-even cars per day',
+          'Monthly profit and simple payback at the base price',
+          'Profit and payback at ₹50, ₹60 and ₹80 using price–volume estimates',
+          'Recommendation: go or no-go, price, and the key risk',
+        ],
+        outcomes: [
+          'Capex of ₹3,40,000, funded from savings with no loan',
+          'Variable cost of only ₹4.75 a car, so about 92% of every rupee of price is contribution',
+          'Fixed cost of ₹23,000 a month; break-even of 14 cars a day at ₹60 against 30 expected',
+          'Monthly profit of ₹26,725 at ₹60 (12.7-month payback) and ₹28,585 at ₹50 (11.9 months); ₹80 earns least at ₹22,150',
+          'Recommendation: go ahead at ₹50 and track daily car counts closely',
+        ],
+        learned: [
+          'Convert units before using an input: the AMC was ₹12,000 a year, not a month. My first version treated it as monthly, which overstated fixed cost by ₹11,000 and stretched payback from 12.7 to 21.6 months',
+          '₹50 only beats ₹60 if traffic reaches about 37 cars a day, against an estimate of 38, so the price choice is a close call, not a clear win',
+          'Cutting the price from ₹60 to ₹50 needs 22% more cars just to earn the same contribution',
+          'The attendant is 61% of fixed cost, so paying per car instead of a fixed salary would lower risk more than any price change',
+          'Payback of about a year lines up with the generator\'s 1-year warranty, so repairs after that are a real risk',
+        ],
+        images: [
+          ['day1-output.jpg', 'Output sheet: key results, price comparison and recommendation'],
+          ['day1-price-scenarios.jpg', 'Workings: profit, break-even and payback at ₹50, ₹60 and ₹80'],
+          ['day1-workings.jpg', 'Workings: capex, variable cost, fixed cost and break-even'],
+        ],
+        files: [
+          ['Day1_Nitrogen_Tyre_Kiosk_NH44.xlsx', 'My solved model', 'Workings and Output filled with formulas linked to Inputs (corrected after review)'],
+          ['Day1_Nitrogen_Tyre_Kiosk_NH44_Case.xlsx', 'Blank case file', 'Try it yourself: Case, Inputs and an empty Workings layout'],
+        ],
+        correction: 'Reviewed and corrected: annual AMC converted to a monthly figure, and break-even rounded up in Workings so it matches Output.',
+      },
+      { day: 2, soon: true },
+      { day: 3, soon: true },
+      { day: 4, soon: true },
+      { day: 5, soon: true },
+      { day: 6, soon: true },
+      { day: 7, soon: true },
+    ],
+  },
+];
